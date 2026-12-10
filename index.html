@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>The Yard Book</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Yard Book">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Rokkitt:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quick to use with cold hands on a yard
+   IDEA the stable block itself: each horse looks over its own door, with today's jobs beside it
+   PICTURE two stable doors, live with today's ticks
+   COLOUR navy wall, red for Sam, pink for Spider. TYPE Rokkitt (show-sign slab) + Figtree
+   LAYOUT stables across the top, week below in two horse-coloured columns; same order on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141f);--ink:light-dark(#141b30,#eef1f8);--soft:light-dark(#555d72,#b0b8cc);--line:light-dark(#d8dce6,#353d54);--wall:light-dark(#1f2b4d,#182240);--panel:light-dark(#f1f3f8,#1c2233);--field:light-dark(#fff,#10141f);--sam:light-dark(#f9bfbb,#651c20);--spider:light-dark(#ffdcec,#5b2c49);--samk:#ee4444;--spiderk:#ff9fca;--btn:light-dark(#1f2b4d,#dfe6f8);--btnk:light-dark(#fff,#141b30);--warn:light-dark(#8f1212,#ffbdb7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rokkitt,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}h2{font-size:30px;font-weight:700}h3{font-size:22px;font-weight:700}p{margin:0}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
+.b{border:0;border-radius:8px;background:var(--btn);color:var(--btnk);font-weight:600;padding:8px 16px}
+.g{border:1.5px solid var(--line);border-radius:8px;background:var(--field);font-weight:600;padding:8px 14px}
+.b:hover,.g:hover{filter:brightness(.94)}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid light-dark(#8a91a5,#667092);border-radius:8px;background:var(--field);padding:8px 10px}
+.soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.sam{--c:var(--sam);--k:var(--samk)}.spider{--c:var(--spider);--k:var(--spiderk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="out">
+<style>
+.wall{background:var(--wall);color:#fff;padding-top:20px}
+.stables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-top:14px}
+.st{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:end}
+.st svg{display:block;width:100%;max-height:290px}
+.st .info{padding-bottom:18px;align-self:start}.st h2{font-size:clamp(28px,4vw,40px);color:var(--k)}
+.st .ex{font-weight:600;margin:2px 0 10px}
+.jobs{display:grid;gap:6px}
+.job{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #ffffff66;border-radius:8px;background:none;color:#fff;font-weight:600;padding:6px 10px}
+.job i{flex:none;width:20px;height:20px;border:2px solid #fff;border-radius:5px;display:grid;place-items:center}
+.job[aria-pressed=true]{background:var(--k);color:#141b30;border-color:var(--k)}.job[aria-pressed=true] i{border-color:#141b30}
+.job[aria-pressed=true] i::after,.t[aria-pressed=true]::before{content:"";width:5px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+@media(max-width:800px){.st{grid-template-columns:1fr;gap:8px;align-content:start}.st svg{max-height:200px}}
+</style>
+<header class="wall"><div class="in"><div class="row sp"><h1>The Yard Book</h1><p id="today" style="font-weight:600"></p></div><div class="stables" id="stables"></div></div></header>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .in{display:flex;gap:clamp(2px,2vw,18px)}
+nav a{display:grid;place-items:center;min-height:52px;padding:0 8px;color:var(--soft);font-weight:600;text-decoration:none;border-bottom:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--btn)}
+@media(max-width:420px){nav a{font-size:15px;padding:0 6px}}
+main{padding-block:24px 40px}
+.eg{font-size:14px;color:var(--soft);margin:8px 0 18px}
+</style>
+<nav aria-label="Sections"><div class="in"><a href="#week">Week</a><a href="#feeds">Feeds</a><a href="#appointments">Appointments</a><a href="#horses">Horses</a></div></nav>
+<style>
+.wk{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.day{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1fr);gap:8px;padding-block:8px;border-top:1.5px solid var(--line)}
+.day .d{padding-top:8px;font-weight:600;line-height:1.1}.day .d b{display:block;font:700 34px/1 Rokkitt,serif}
+.day.now .d b{background:var(--btn);color:var(--btnk);border-radius:8px;width:max-content;padding:4px 9px 1px}
+.ap{grid-column:2/-1;border:0;background:var(--wall);color:#fff;border-radius:8px;text-align:left;padding:6px 12px;font-weight:600}
+.cell{background:var(--c);border-radius:8px;padding:4px;display:flex;flex-direction:column;justify-content:space-between}
+.ed{border:0;background:none;text-align:left;padding:8px;width:100%;border-radius:6px}
+.sx{font:700 20px/1.1 Rokkitt,serif;border:1.5px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:6px;padding:4px 8px}.cell>.n{padding:5px 8px 4px;font-size:14px;font-weight:600}
+.cell .ed{display:flex;flex-wrap:wrap;gap:0 14px;align-content:center;flex:1}.cell .ed u{font-size:14px}
+.chg{border:0;background:none;color:#fff;text-align:left;font-weight:600;padding:2px 0;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}.chg span{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1.5px solid var(--line);background:var(--panel);border-radius:22px;padding:4px 13px;font-size:15px}
+.ed b{font:700 21px/1.1 Rokkitt,serif;display:block}.ed span{display:block;font-size:14px;overflow-wrap:anywhere}
+.ts{display:flex;gap:4px}
+.t{flex:1;display:flex;gap:7px;align-items:center;justify-content:center;border:1.5px solid color-mix(in srgb,var(--ink) 40%,transparent);background:var(--field);border-radius:6px;font-size:14px;font-weight:600;padding:2px}
+.t[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side{display:grid;gap:28px}.tot{margin-top:12px}.bar{height:16px;border-radius:4px;background:var(--panel);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--k)}
+.mini{list-style:none;padding:0;margin:8px 0 0}.mini li{border-top:1.5px solid var(--line);padding:9px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--c,var(--panel));border-radius:12px;padding:clamp(14px,2vw,22px)}
+.card h3{margin:18px 0 8px}.fr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
+.x{border:0;background:none;font-size:22px;border-radius:8px}.x:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+label{display:block;font-weight:600;margin-top:12px}[hidden]{display:none!important}label>input,label>select,label>textarea{display:block;margin-top:4px;font-weight:400}
+.next b.n{display:block;font:800 46px/1 Rokkitt,serif}.late{color:var(--warn)}
+.a{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1.5px solid var(--line);padding:12px 0}
+.a .w{font-weight:600;line-height:1.1}.a .w b{display:block;font:700 34px/1 Rokkitt,serif}
+.a .ed{padding:4px}.tag{display:inline-block!important;background:var(--c);border-radius:5px;padding:1px 8px;margin:4px 4px 0 0;font-weight:600}
+.shop{display:flex;align-items:center;gap:6px;border-top:1.5px solid var(--line)}.shop label{flex:1;display:flex;gap:10px;align-items:center;margin:0;min-height:48px;overflow-wrap:anywhere}.shop input{width:22px;min-height:22px;flex:none;margin:0;accent-color:var(--btn)}.shop input:checked+span{text-decoration:line-through;color:var(--soft)}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));padding:22px;max-height:90dvh;overflow:auto}dialog::backdrop{background:#141b30b0}
+dialog .row{margin-top:20px}dialog .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#toast{position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}#toast[hidden]{display:none}#toast button{border:0;background:none;font-weight:700;text-decoration:underline}
+footer{border-top:1.5px solid var(--line);padding-block:18px 80px;font-size:14px;color:var(--soft)}
+@media(max-width:960px){.wk{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.day{grid-template-columns:repeat(2,minmax(0,1fr))}.day .d{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.day .d b{font-size:26px}.ap{grid-column:1/-1}.sx{font-size:16px;font-weight:600;letter-spacing:-.02em;padding:4px 0 4px 3px}.feeds,.prof,.side{grid-template-columns:1fr}.a{grid-template-columns:62px minmax(0,1fr)}.a>.g{grid-column:2;justify-self:start}}
+</style>
+<style>
+.out nav,.out #main,.out footer,.out .info,.out #today,#net[hidden],#gate{display:none}.out #gate{display:block;max-width:420px;padding-block:28px 60px}.out .st{grid-template-columns:1fr}.out .stables{max-width:560px}
+#net{background:var(--sam);font-weight:600;padding-block:10px}
+</style>
+<div id="net" class="in" role="status" hidden></div>
+<section id="gate" class="in"><h2 id="gt">Sign in</h2><p id="gm" role="alert" style="margin-top:8px"></p><form id="login" hidden><label>Email<input id="em" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="b" style="margin-top:18px;width:100%">Sign in</button></form></section>
+<main class="in" id="main"></main>
+<footer><div class="in row sp"><span id="st">Saved</span><button class="g" data-act="out">Sign out</button></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<script src="supabase.js"></script><script src="config.js"></script>
+<script>{
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const H=[['sam','Sam'],['spider','Spider']],nm=h=>h==='both'?'Sam and Spider':H.find(x=>x[0]===h)[1];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const mon=s=>add(s,-((dt(s).getDay()+6)%7));
+const today=()=>iso(new Date()),f=(s,o)=>dt(s).toLocaleDateString('en-GB',o);
+const gap=s=>Math.round((dt(s)-dt(today()))/864e5);
+const when=n=>n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n<0?-n+' days ago':n<21?'in '+n+' days':'in '+Math.round(n/7)+' weeks';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const EX=['Hack','Schooling','Long reined','Lunged with aid','Lunged without aid','Rest day','Turnout only'],OTHER='Something else';
+const NOWORK=['Turnout only','Rest day'];
+const RUG=['No rug','Lightweight rug','Mediumweight rug','Heavyweight rug','Stable rug','Fly rug'],OUT=['Out all day','Morning only','Afternoon only','Out overnight','Staying in'];
+const AP={'Farrier':6,'Vet':0,'Vaccination':52,'Dentist':52,'Worm egg count':12,'Saddle fitter':26,'Physio':0,'Other':0};
+const COAT={Bay:['#80451f','#1d1311','#5f3014'],Chestnut:['#b05a2a','#8a3f1b','#8d431c'],Grey:['#cfd0d6','#8f919b','#a9abb5'],Black:['#37323c','#131015','#221e27'],Palomino:['#dcab57','#f6ead0','#bd8a38'],Dun:['#c2a06c','#2c211a','#a07f4d']};
+const blank=()=>({v:1,eg:false,plan:{},appts:[],shop:[],feeds:{sam:{am:[],pm:[],hay:'',note:''},spider:{am:[],pm:[],hay:'',note:''}},horse:{sam:{coat:'Bay',w:[]},spider:{coat:'Black',w:[]}}});
+let S=blank();
+const save=()=>{keep();clearTimeout(pt);pt=setTimeout(sync,500);status('Saving')};
+let W=mon(today()),tt,pt,stale=false;
+const toast=(m,undo)=>{const t=$('#toast');t.innerHTML=`<span>${E(m)}</span>${undo?'<button>Undo</button>':''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000);if(undo)t.querySelector('button').onclick=()=>{S=JSON.parse(undo);save();t.hidden=true;render()}};
+const pl=(d,h)=>S.plan[d+'|'+h]||{},works=p=>p.ex&&!NOWORK.includes(p.ex),any=p=>p.ex||p.out||p.rug||p.note;
+const exo=v=>`<option value="">Not planned</option>`+[...new Set([...EX,v].filter(Boolean))].map(x=>`<option ${x===v?'selected':''}>${E(x)}</option>`).join('')+`<option>${OTHER}</option>`;
+const carry=(d,h)=>{const k=Object.keys(S.plan).filter(k=>k.endsWith('|'+h)&&k.slice(0,10)<d&&(S.plan[k].out||S.plan[k].rug)).sort().pop(),p=S.plan[k]||{};return{out:p.out||'',rug:p.rug||''}};
+const chips=(h,k,base)=>{const used=Object.keys(S.plan).filter(x=>x.endsWith('|'+h)).sort().reverse().map(x=>S.plan[x][k]).filter(Boolean);return `<div class="chips">${[...new Set([...used,...base])].slice(0,6).map(x=>`<button type="button" data-act="chip" data-k="${k}">${E(x)}</button>`).join('')}</div>`};
+const up=()=>S.appts.filter(a=>!a.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const horse=(h,flip)=>{const[c,m,s]=COAT[S.horse[h].coat]||COAT.Bay,k=h==='sam'?'#ee4444':'#ff9fca';return `<svg viewBox="0 0 260 250" role="img" aria-label="${nm(h)} looking over the stable door">
+<path d="M14 250V62Q14 8 130 8T246 62V250Z" fill="#aab3c9"/><path d="M28 250V68Q28 22 130 22T232 68V250Z" fill="#0a0e1a"/>
+<g ${flip?'transform="translate(260 0) scale(-1 1)"':''}><path d="M44 200C46 138 62 84 98 56L99 27C112 33 120 45 119 58C142 70 163 94 188 121C201 133 203 148 193 157C182 166 168 161 161 154C148 146 138 143 127 141C126 162 134 182 142 200Z" fill="${c}"/>
+<path d="M98 56L99 27C112 33 120 45 119 58Z" fill="${s}"/><path d="M127 141C113 136 104 122 104 108C98 138 104 170 112 200H142C134 182 126 162 127 141Z" fill="${s}"/>
+<path d="M98 50C62 74 40 130 34 200H62C58 168 70 150 66 132C78 124 76 106 84 98C84 86 94 78 100 70Z" fill="${m}"/><path d="M100 46C116 46 128 62 134 84C122 80 108 70 100 60Z" fill="${m}"/>
+<path d="M188 121C201 133 203 148 193 157C182 166 168 161 161 154C160 138 172 124 188 121Z" fill="${s}"/><path d="M168 150Q180 154 191 148" stroke="#1d1012" stroke-width="2" fill="none"/><ellipse cx="188" cy="135" rx="4" ry="5.500" fill="#1d1012"/>
+<ellipse cx="135" cy="91" rx="6.500" ry="6" fill="#170c0f"/><circle cx="137" cy="89" r="2" fill="#fff"/>
+<g stroke="${k}" stroke-width="7" fill="none" stroke-linejoin="round"><path d="M165 97Q160 124 146 145"/><path d="M106 59Q112 90 122 110L154 126"/><path d="M122 110Q118 126 118 136"/></g><circle cx="122" cy="110" r="6" fill="#fff"/></g>
+<path d="M28 176H232V250H28Z" fill="${k}"/><path d="M28 176H232V188H28Z" fill="#fff" opacity=".45"/><path d="M62 188V250M96 188V250M130 188V250M164 188V250M198 188V250" stroke="#141b30" stroke-opacity=".25" stroke-width="2"/>
+<rect x="76" y="200" width="108" height="34" rx="5" fill="#141b30"/><text x="130" y="225" text-anchor="middle" fill="#fff" font-family="Rokkitt,Georgia,serif" font-weight="700" font-size="25">${nm(h)}</text></svg>`};
+const stables=()=>{const t=today();$('#today').textContent=f(t,{weekday:'long',day:'numeric',month:'long'});$('#stables').innerHTML=H.map(([h,n],i)=>{const p=pl(t,h),j=(k,l)=>`<button class="job" id="j-${h}-${k}" data-act="tick" data-d="${t}" data-h="${h}" data-k="${k}" aria-pressed="${!!p[k]}" aria-label="${n}: ${E(l)}"><i></i>${E(l)}</button>`;
+ return `<section class="st ${h}">${horse(h,i===1)}<div class="info"><h2>${n}</h2><button class="chg" id="c-${h}" data-act="plan" data-d="${t}" data-h="${h}">${[p.out,p.rug].filter(Boolean).map(x=>`<span>${E(x)}</span>`).join('')||'<span>No turnout or rug set</span>'}<u>Change</u></button><div class="jobs">${j('am','Morning feed')}${works(p)?j('done',p.ex+(p.min?', '+p.min+' min':'')):''}${j('pm','Evening feed')}</div></div></section>`}).join('')};
+const V={
+week(){const ds=[...Array(7)].map((_,i)=>add(W,i)),has=ds.some(d=>H.some(([h])=>any(pl(d,h)))),lab=f(W,{day:'numeric',month:'short'})+' to '+f(ds[6],{day:'numeric',month:'short'});
+ const tot=H.map(([h,n])=>{let a=0,b=0;ds.forEach(d=>{const p=pl(d,h);if(works(p)){a+=+p.min||0;if(p.done)b+=+p.min||0}});return `<div class="tot ${h}"><div class="row sp"><b>${n}</b><span>${b} of ${a} min</span></div><div class="bar"><i style="width:${a?b/a*100:0}%"></i></div></div>`}).join('');
+ return `<div class="row sp"><h2>${lab}</h2><div class="row"><button class="g" id="pv" data-act="wk" data-n="-7" aria-label="Previous week">Back</button><button class="g" id="tw" data-act="wk" data-n="0">This week</button><button class="g" id="nx" data-act="wk" data-n="7" aria-label="Next week">Next</button></div></div>
+ <p class="eg">Pick each day’s exercise from its list, and change it whenever plans do. Tap Change to reword turnout, rugs and notes. Tick AM and PM when they’re fed, and Ex when exercise is done.</p>
+ ${has?'':`<div class="card row sp" style="margin-bottom:18px"><span>Nothing planned for this week yet.</span><button class="b" id="cp" data-act="copywk">Copy the week before</button></div>`}
+ <div class="wk"><div>${ds.map(d=>`<div class="day ${d===today()?'now':''}"><div class="d"><b>${dt(d).getDate()}</b>${f(d,{weekday:'short'})}</div>${S.appts.filter(a=>a.date===d).map(a=>`<button class="ap" id="wa-${a.id}" data-act="appt" data-id="${a.id}">${E(a.type)} for ${nm(a.h)}${a.time?' at '+E(a.time):''}${a.done?' (done)':''}</button>`).join('')}${H.map(([h,n])=>{const p=pl(d,h),b=(k,l,q)=>`<button class="t" id="t-${d}-${h}-${k}" data-act="tick" data-d="${d}" data-h="${h}" data-k="${k}" aria-pressed="${!!p[k]}" aria-label="${n}, ${f(d,{weekday:'long'})}: ${q}">${l}</button>`;
+ return `<div class="cell ${h}"><div class="n">${n}</div><select class="sx" id="x-${d}-${h}" data-ex="${d}|${h}" aria-label="${n}, ${f(d,{weekday:'long'})}: exercise">${exo(p.ex)}</select><button class="ed" id="e-${d}-${h}" data-act="plan" data-d="${d}" data-h="${h}" aria-label="Change ${n}’s details for ${f(d,{weekday:'long'})}">${[works(p)&&p.min?p.min+' min':'',p.out,p.rug,p.note].filter(Boolean).map(x=>`<span>${E(x)}</span>`).join('')}<u>${p.out||p.rug||p.note||p.min?'Change':'Add details'}</u></button><div class="ts">${b('am','AM','morning feed')}${works(p)?b('done','Ex','exercise done'):''}${b('pm','PM','evening feed')}</div></div>`}).join('')}</div>`).join('')}</div>
+ <aside class="side"><section><h3>Exercise done</h3>${tot}</section><section><h3>Coming up</h3><ul class="mini">${up().slice(0,3).map(a=>`<li><b>${E(a.type)}</b> ${when(gap(a.date))}<br><span class="soft">${nm(a.h)}, ${f(a.date,{weekday:'short',day:'numeric',month:'short'})}</span></li>`).join('')||'<li>No appointments booked.</li>'}</ul></section><section><h3>Someone covering?</h3><p style="margin:8px 0 12px">Turn a day’s feeds, rugs and exercise into a message you can send them.</p><button class="b" id="cv" data-act="cover">Write cover notes</button></section></aside></div>`},
+feeds(){return `<h2>Feeds</h2><p class="eg">Changes save as you type.</p><div class="two feeds">${H.map(([h,n])=>{const F=S.feeds[h],L=(k,l)=>`<h3>${l}</h3>${F[k].map((r,i)=>`<div class="fr"><input id="fi-${h}-${k}-${i}" data-f="${h}.${k}.${i}.i" value="${E(r.i)}" placeholder="Feed" aria-label="${n} ${l} feed"><input id="fq-${h}-${k}-${i}" data-f="${h}.${k}.${i}.q" value="${E(r.q)}" placeholder="Amount" aria-label="${n} ${l} amount"><button class="x" data-act="delfeed" data-h="${h}" data-k="${k}" data-i="${i}" aria-label="Remove ${E(r.i||'row')}">×</button></div>`).join('')||'<p style="margin-bottom:8px">Nothing added yet.</p>'}<button class="g" id="af-${h}-${k}" data-act="addfeed" data-h="${h}" data-k="${k}">Add feed</button>`;
+ return `<section class="card ${h}"><h2>${n}</h2>${L('am','Morning')}${L('pm','Evening')}<label>Hay<input id="hay-${h}" data-f="${h}.hay" value="${E(F.hay)}" placeholder="How much, and how often"></label><label>Good to know<input id="fn-${h}" data-f="${h}.note" value="${E(F.note)}" placeholder="Soaking, supplements, medication"></label></section>`}).join('')}</div>
+ <section style="max-width:620px;margin-top:36px"><h2>Shopping list</h2><div style="margin-top:12px">${S.shop.map(x=>`<div class="shop"><label><input type="checkbox" id="s-${x.id}" data-shop="${x.id}" ${x.d?'checked':''}><span>${E(x.t)}</span></label><button class="x" style="width:44px" data-act="delshop" data-id="${x.id}" aria-label="Remove ${E(x.t)}">×</button></div>`).join('')||'<p>Nothing to buy.</p>'}</div><form id="shopf" style="display:flex;gap:8px;margin-top:12px"><input id="shopi" aria-label="Item to buy" placeholder="Item to buy" required><button class="b">Add</button></form></section>`},
+appointments(){const U=up(),D=S.appts.filter(a=>a.done).sort((a,b)=>b.date.localeCompare(a.date));
+ const R=a=>`<div class="a"><div class="w"><b>${dt(a.date).getDate()}</b>${f(a.date,{month:'short'})}</div><button class="ed" id="ae-${a.id}" data-act="appt" data-id="${a.id}"><b>${E(a.type)}</b><span class="${!a.done&&gap(a.date)<0?'late':''}">${f(a.date,{weekday:'long'})}${a.time?' at '+E(a.time):''}, ${when(gap(a.date))}${a.who?', '+E(a.who):''}</span>${a.note?`<span>${E(a.note)}</span>`:''}${(a.h==='both'?['sam','spider']:[a.h]).map(h=>`<span class="tag ${h}">${nm(h)}</span>`).join('')}</button>${a.done?'':`<button class="g" id="ad-${a.id}" data-act="apdone" data-id="${a.id}">Mark done</button>`}</div>`;
+ return `<div class="row sp"><h2>Appointments</h2><button class="b" id="na" data-act="appt">Add appointment</button></div><p class="eg">Mark one done and the next is added for you if it repeats.</p><div class="two">${H.map(([h,n])=>{const a=U.find(a=>a.type==='Farrier'&&(a.h===h||a.h==='both')),g=a&&gap(a.date);return `<section class="card next ${h}"><p><b>${n}’s next farrier visit</b></p>${a?`<b class="n ${g<0?'late':''}">${g===0?'Today':g<0?'Overdue':g+(g===1?' day':' days')}</b><p>${f(a.date,{weekday:'long',day:'numeric',month:'long'})}</p>`:'<b class="n">Not booked</b><p>Add an appointment to start the count.</p>'}</section>`}).join('')}</div>
+ <h3 style="margin:28px 0 10px">Coming up</h3>${U.map(R).join('')||'<p>Nothing booked. Add the next farrier visit to get started.</p>'}${D.length?`<h3 style="margin:28px 0 10px">Done</h3>${D.map(R).join('')}`:''}`},
+horses(){const F=[['dob','Date of birth or age'],['height','Height'],['shoes','Shoes or barefoot'],['passport','Passport number'],['chip','Microchip number'],['vet','Vet and phone number'],['farrier','Farrier and phone number'],['ins','Insurance policy'],['health','Allergies and health notes']];
+ return `<h2>Horses</h2><p class="eg">Left blank for you to fill in. Pick a coat colour and the horse at the top changes to match.</p><div class="two prof">${H.map(([h,n])=>{const o=S.horse[h],w=[...o.w].sort((a,b)=>b.d.localeCompare(a.d));return `<section class="card ${h}"><h2>${n}</h2><label>Coat colour<select id="coat-${h}" data-coat="${h}">${Object.keys(COAT).map(c=>`<option ${c===o.coat?'selected':''}>${c}</option>`).join('')}</select></label>${F.map(([k,l])=>`<label>${l}<input id="p-${h}-${k}" data-p="${h}.${k}" value="${E(o[k])}"></label>`).join('')}
+ <h3>Weight</h3><form data-w="${h}" style="display:flex;gap:8px"><input type="number" min="50" max="1500" step="1" required id="w-${h}" aria-label="${n} weight in kilograms" placeholder="Weight tape, kg"><button class="b">Log</button></form><ul class="mini">${w.slice(0,6).map((x,i)=>{const c=w[i+1]?x.k-w[i+1].k:0;return `<li class="row sp"><span>${f(x.d,{day:'numeric',month:'short',year:'numeric'})}</span><b>${x.k} kg${c?` (${c>0?'+':''}${c})`:''}</b></li>`}).join('')||'<li>No weights logged yet.</li>'}</ul></section>`}).join('')}</div>`}};
+const render=()=>{stale=false;const id=document.activeElement?.id;let v=location.hash.slice(1);if(!V[v])v='week';stables();$('#main').innerHTML=V[v]();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(id)document.getElementById(id)?.focus({preventScroll:true})};
+const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${E(x)}</option>`).join('');
+const open=(html,fn)=>{const d=$('#dlg');d.innerHTML=`<form>${html}</form>`;d.querySelector('form').onsubmit=e=>{e.preventDefault();fn?.(Object.fromEntries(new FormData(e.target)));d.close()};d.showModal()};
+const btns=(del)=>`<div class="row"><button class="b">Save</button><button type="button" class="g" data-act="close">Cancel</button>${del?`<button type="button" class="g" data-act="${del}" style="margin-left:auto">Remove</button>`:''}</div>`;
+let cur;
+const coverText=d=>`${f(d,{weekday:'long',day:'numeric',month:'long'})}\n\n`+H.map(([h,n])=>{const p=pl(d,h),F=S.feeds[h],l=a=>a.filter(r=>r.i).map(r=>r.i+(r.q?' ('+r.q+')':'')).join(', ')||'not written in yet';return [n.toUpperCase(),'Morning feed: '+l(F.am),'Evening feed: '+l(F.pm),F.hay&&'Hay: '+F.hay,F.note&&'Feed note: '+F.note,p.out&&'Turnout: '+p.out,p.rug&&'Rug: '+p.rug,p.ex&&'Exercise: '+p.ex+(works(p)&&p.min?', '+p.min+' min':''),p.note&&'Note: '+p.note,S.horse[h].vet&&'Vet: '+S.horse[h].vet].filter(Boolean).join('\n')}).join('\n\n')+S.appts.filter(a=>a.date===d&&!a.done).map(a=>`\n\n${a.type} for ${nm(a.h)}${a.time?' at '+a.time:''}${a.note?'. '+a.note:''}`).join('');
+const X={
+wk(b){const n=+b.n;W=n?add(W,n):mon(today());render()},
+tick(b){const k=b.d+'|'+b.h,p=S.plan[k]||(S.plan[k]={});p[b.k]=!p[b.k];save();render()},
+plan(b,other){const p=pl(b.d,b.h),key=b.d+'|'+b.h,c=any(p)?p:{...p,...carry(b.d,b.h)},last=add(mon(b.d),6);cur=key;open(`<h2 id="dt">${nm(b.h)}, ${f(b.d,{weekday:'long',day:'numeric',month:'short'})}</h2><div class="pair" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><label>Exercise<select name="ex" id="d-ex">${exo(p.ex)}</select></label><label>Minutes<input name="min" id="d-min" type="number" min="0" max="600" value="${p.min||''}"></label></div><label id="d-ol" hidden>What are you doing?<input name="own" id="d-own" placeholder="Lesson, beach ride, pole work"></label><label>Turnout<input name="out" id="d-out" value="${E(c.out)}" placeholder="Type your own, or tap one below"></label>${chips(b.h,'out',OUT)}<label>Rug<input name="rug" id="d-rug" value="${E(c.rug)}" placeholder="Type your own, or tap one below"></label>${chips(b.h,'rug',RUG)}${b.d<last?`<label>Use this turnout and rug for<select name="span" id="d-span"><option value="">Just this day</option><option value="w">This day to Sunday</option></select></label>`:''}<label>Note<input name="note" id="d-note" value="${E(p.note)}" placeholder="Anything to remember"></label>${btns(any(p)&&'delplan')}`,v=>{const ex=v.ex===OTHER?v.own.trim():v.ex,q={...p,ex,min:NOWORK.includes(ex)||!ex?0:+v.min||0,out:v.out.trim(),rug:v.rug.trim(),note:v.note.trim()};if(!works(q))q.done=false;S.plan[key]=q;if(v.span)for(let d=add(b.d,1);d<=last;d=add(d,1))S.plan[d+'|'+b.h]={...pl(d,b.h),out:q.out,rug:q.rug};save();render()});
+ const sel=$('#d-ex'),sync=()=>{const o=sel.value===OTHER;$('#d-ol').hidden=!o;$('#d-own').required=o;if(o)$('#d-own').focus()};sel.onchange=sync;if(other){sel.value=OTHER;sync()}},
+chip(b,_,el){$('#d-'+b.k).value=el.textContent},
+delplan(){const u=JSON.stringify(S);delete S.plan[cur];save();$('#dlg').close();render();toast('Plan removed',u)},
+copywk(){let n=0;for(let i=0;i<7;i++)for(const[h]of H){const p=pl(add(W,i-7),h),k=add(W,i)+'|'+h;if(any(p)){S.plan[k]={...S.plan[k],ex:p.ex,min:p.min,out:p.out,rug:p.rug,note:p.note};n++}}save();render();toast(n?'Week copied':'The week before is empty too')},
+appt(b){const a=S.appts.find(x=>x.id===b.id)||{type:'Farrier',date:add(today(),7),h:'both',rep:6};cur=a.id;open(`<h2 id="dt">${a.id?'Edit':'Add'} appointment</h2><div class="pair"><label>Type<select name="type" id="a-type">${opt(Object.keys(AP),a.type)}</select></label><label>Horse<select name="h" id="a-h">${[['both','Both'],...H].map(([k,l])=>`<option value="${k}" ${k===a.h?'selected':''}>${l}</option>`).join('')}</select></label><label>Date<input name="date" id="a-date" type="date" required value="${a.date}"></label><label>Time<input name="time" id="a-time" type="time" value="${E(a.time)}"></label></div><label>Repeat every (weeks, 0 for never)<input name="rep" id="a-rep" type="number" min="0" max="104" value="${E(a.rep??0)}"></label><label>Who’s coming<input name="who" id="a-who" value="${E(a.who)}"></label><label>Note<input name="note" id="a-note" value="${E(a.note)}"></label>${btns(a.id&&'delappt')}`,v=>{v.rep=+v.rep||0;if(a.id){const i=S.appts.findIndex(x=>x.id===a.id);i<0?S.appts.push({...a,...v}):S.appts[i]={...S.appts[i],...v}}else S.appts.push({id:uid(),done:false,...v});save();render();toast('Appointment saved')});$('#a-type').onchange=e=>$('#a-rep').value=AP[e.target.value]},
+delappt(){const u=JSON.stringify(S);S.appts=S.appts.filter(a=>a.id!==cur);save();$('#dlg').close();render();toast('Appointment removed',u)},
+apdone(b){const u=JSON.stringify(S),a=S.appts.find(x=>x.id===b.id);a.done=true;let m='Marked done';if(a.rep){const d=add(a.date<today()?today():a.date,a.rep*7);S.appts.push({...a,id:uid(),date:d,done:false});m=`Done. Next one added for ${f(d,{day:'numeric',month:'short'})}`}save();render();toast(m,u)},
+addfeed(b){S.feeds[b.h][b.k].push({i:'',q:''});save();render();$(`#fi-${b.h}-${b.k}-${S.feeds[b.h][b.k].length-1}`).focus()},
+delfeed(b){const u=JSON.stringify(S);S.feeds[b.h][b.k].splice(+b.i,1);save();render();toast('Feed removed',u)},
+delshop(b){const u=JSON.stringify(S);S.shop=S.shop.filter(x=>x.id!==b.id);save();render();toast('Item removed',u)},
+cover(){open(`<h2 id="dt">Cover notes</h2><label>Day<select id="cd">${[0,1,2,3,4,5,6].map(i=>{const d=add(today(),i);return `<option value="${d}" ${i===1?'selected':''}>${f(d,{weekday:'long',day:'numeric',month:'short'})}</option>`}).join('')}</select></label><label>Message<textarea id="ct" rows="12"></textarea></label><div class="row"><button type="button" class="b" data-act="copy">Copy message</button><button class="g">Close</button></div>`);const s=()=>$('#ct').value=coverText($('#cd').value);$('#cd').onchange=s;s()},
+async copy(){const t=$('#ct'),b=document.querySelector('[data-act=copy]');try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch{t.select();b.textContent='Selected, now copy it'}},
+close(){$('#dlg').close()},
+async out(){toast('Saving, then signing out');if(await sync()&&!pending()){await sb.auth.signOut({scope:'local'})}else toast('Some changes haven’t saved yet. Get a signal, then sign out.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)X[b.dataset.act](b.dataset,false,b)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f){const p=d.f.split('.');let o=S.feeds;while(p.length>1)o=o?.[p.shift()];if(o){o[p[0]]=t.value;save()}}else if(d.p){const[h,k]=d.p.split('.');S.horse[h][k]=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.ex){const[day,h]=d.ex.split('|'),p=pl(day,h),v=t.value;if(v===OTHER){t.value=p.ex||'';X.plan({d:day,h},true);return}const q=S.plan[d.ex]={...(any(p)||!v?{}:carry(day,h)),...p,ex:v};if(!works(q)){q.done=false;q.min=0}save();render()}else if(d.coat){S.horse[d.coat].coat=t.value;save();stables()}else if(d.shop){(S.shop.find(x=>x.id===d.shop)||{}).d=t.checked;save()}});
+document.addEventListener('submit',e=>{const t=e.target;if(t.id==='shopf'){e.preventDefault();const v=$('#shopi').value.trim();if(v){S.shop.push({id:uid(),t:v,d:false,n:Date.now()});save();render()}}else if(t.dataset.w){e.preventDefault();const h=t.dataset.w;S.horse[h].w=S.horse[h].w.filter(x=>x.d!==today());S.horse[h].w.push({d:today(),k:+$('#w-'+h).value});save();render()}});
+
+/* Saving: each day, feed sheet, appointment and shopping item is its own row, so two phones don't overwrite each other */
+const canon=v=>Array.isArray(v)?'['+v.map(canon)+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canon(v[k]))+'}':JSON.stringify(v??null);
+const flat=o=>{const m={};for(const k in o.plan)m['plan/'+k]=o.plan[k];for(const[h]of H){m['feeds/'+h]=o.feeds[h];m['horse/'+h]=o.horse[h]}o.appts.forEach(a=>m['appt/'+a.id]=a);o.shop.forEach(a=>m['shop/'+a.id]=a);return m};
+const unflat=m=>{const o=blank();for(const k of Object.keys(m)){const i=k.indexOf('/'),t=k.slice(0,i),id=k.slice(i+1);if(t==='plan')o.plan[id]=m[k];else if((t==='feeds'||t==='horse')&&o[t][id])o[t][id]={...o[t][id],...m[k]};else if(t==='appt')o.appts.push(m[k]);else if(t==='shop')o.shop.push(m[k])}o.shop.sort((a,b)=>(a.n||0)-(b.n||0));return o};
+const same=(a,b)=>canon(a)===canon(b);
+const merge=(l,b,v)=>{if(same(l,b))return v;if(same(v,b)||!v)return l;if(!l)return v;const o={};for(const k of new Set([...Object.keys(l),...Object.keys(v)])){const x=same(l[k],b?.[k])?v[k]:l[k];if(x!==undefined)o[k]=x}return o};
+const copy=o=>JSON.parse(JSON.stringify(o));
+let sb,uid0,base={},running,again,chan;
+const store=()=>'yard-live-'+uid0;
+function keep(){try{localStorage.setItem(store(),JSON.stringify({S,base}))}catch{}}
+function status(t){$('#st').textContent=t}
+const pending=()=>{const l=flat(S);return Object.keys({...l,...base}).some(k=>!same(l[k],base[k]))};
+const busy=()=>{const a=document.activeElement;return $('#dlg').open||(a&&$('#main').contains(a)&&a.tagName==='INPUT'&&a.type!=='checkbox')};
+const ok=r=>{if(r.error)throw r.error;return r.data};
+async function pullPush(){const me=uid0,V={};for(let i=0;;i+=1000){const d=ok(await sb.from('yard_items').select('key,data').order('key').range(i,i+999));d.forEach(x=>V[x.key]=x.data);if(d.length<1000)break}
+ if(me!==uid0)return;const l=flat(S),m={};for(const k of Object.keys({...l,...base,...V})){const x=merge(l[k],base[k],V[k]);if(x)m[k]=x}
+ const before=canon(l);S=copy(unflat(m));base=V;if(canon(flat(S))!==before){stale=true;$('#toast').hidden=true;if(!busy())render()}keep();
+ const n=copy(flat(S)),up=Object.keys(n).filter(k=>!same(n[k],base[k])),del=Object.keys(base).filter(k=>!(k in n));
+ for(let i=0;i<up.length;i+=200){const c=up.slice(i,i+200);ok(await sb.from('yard_items').upsert(c.map(k=>({owner:me,key:k,data:n[k],updated_at:new Date().toISOString()})),{onConflict:'owner,key'}));if(me!==uid0)return;c.forEach(k=>base[k]=n[k])}
+ for(let i=0;i<del.length;i+=40){const c=del.slice(i,i+40);ok(await sb.from('yard_items').delete().in('key',c));if(me!==uid0)return;c.forEach(k=>delete base[k])}keep()}
+async function sync(){if(!uid0)return false;if(running){again=true;return running}
+ running=(async()=>{try{do{again=false;await pullPush()}while(again&&uid0);$('#net').hidden=true;status(pending()?'Saving':'Saved');return true}catch(e){console.error(e);const setup=['42P01','PGRST205','42501'].includes(e.code);$('#net').textContent=setup?'The database isn’t set up yet. Run supabase-setup.sql in Supabase, then reload this page.':'Can’t reach the yard’s database. Changes are kept on this device and will save when you’re back online.';$('#net').hidden=false;status('Not saved yet');return false}finally{running=null}})();return running}
+const enter=u=>{if(uid0===u.id)return;uid0=u.id;let c;try{c=JSON.parse(localStorage.getItem(store()))}catch{}S=c?.S||blank();base=c?.base||flat(blank());document.body.classList.remove('out');render();sync();
+ chan=sb.channel('yard').on('postgres_changes',{event:'*',schema:'public',table:'yard_items'},()=>{clearTimeout(rt);rt=setTimeout(sync,400)}).subscribe()};
+const leave=()=>{if(uid0){try{localStorage.removeItem(store())}catch{}}uid0=null;if(chan)sb.removeChannel(chan);chan=null;S=blank();base={};document.body.classList.add('out');$('#net').hidden=true;$('#login').hidden=false;stables()};
+let rt;
+addEventListener('hashchange',()=>{if(uid0)render()});addEventListener('online',sync);setInterval(()=>{if(!document.hidden)sync()},45000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid0){if(!busy())render();sync()}});
+const late=()=>setTimeout(()=>{if(stale&&uid0&&!busy())render()},400);document.addEventListener('focusout',late);$('#dlg').addEventListener('close',late);
+$('#login').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#gm').textContent='';const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});b.disabled=false;if(error)$('#gm').textContent=error.code==='invalid_credentials'?'That email and password don’t match. Check them and try again.':'Couldn’t sign in: '+error.message;else $('#pw').value=''};
+stables();
+const C=window.YARD||{};
+if(!/^https:\/\//.test(C.url||'')||/PASTE/.test(C.key||'PASTE')){$('#gt').textContent='Nearly there';$('#gm').textContent='Open config.js in GitHub and paste in your Supabase project URL and publishable key.'}
+else if(/^sb_secret_/.test(C.key)){$('#gt').textContent='Wrong key';$('#gm').textContent='config.js has a secret key in it. Delete that key in Supabase, because this file is public, then paste in the publishable key instead.'}
+else{sb=supabase.createClient(C.url.trim().replace(/\/(rest\/v1\/?)?$/,''),C.key.trim(),{auth:{detectSessionInUrl:false}});sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>ses?enter(ses.user):leave(),0))}
+}</script></body></html>
