@@ -146,7 +146,7 @@ const stables=()=>{const t=today();$('#today').textContent=f(t,{weekday:'long',d
 const art={};
 const V={
 week(){const ds=[...Array(7)].map((_,i)=>add(W,i)),has=ds.some(d=>H.some(([h])=>any(pl(d,h)))),lab=f(W,{day:'numeric',month:'short'})+' to '+f(ds[6],{day:'numeric',month:'short'});
- const tot=H.map(([h,n])=>{let a=0,b=0;ds.forEach(d=>{const p=pl(d,h);if(works(p)){a+=+p.min||0;if(p.done)b+=+p.min||0}});return `<div class="tot ${h}"><div class="row sp"><b>${n}</b><span>${b} of ${a} min</span></div><div class="bar"><i style="width:${a?b/a*100:0}%"></i></div></div>`}).join('');
+ const tot=H.map(([h,n])=>{let a=0,b=0,c=0,e=0;ds.forEach(d=>{const p=pl(d,h);if(works(p)){c++;a+=+p.min||0;if(p.done){e++;b+=+p.min||0}}});return `<div class="tot ${h}"><div class="row sp"><b>${n}</b><span>${c?`${e} of ${c} done`:'None planned'}</span></div><div class="bar"><i style="width:${c?e/c*100:0}%"></i></div>${a?`<span class="soft" style="font-size:14px">${b} of ${a} min</span>`:''}</div>`}).join('');
  return `<div class="row sp"><h2>${lab}</h2><div class="row"><button class="g" id="pv" data-act="wk" data-n="-7" aria-label="Previous week">Back</button><button class="g" id="tw" data-act="wk" data-n="0">This week</button><button class="g" id="nx" data-act="wk" data-n="7" aria-label="Next week">Next</button></div></div>
  <p class="eg">Pick each day’s exercise from its list, and change it whenever plans do. Tap Change to set exercise to AM or PM, or to reword turnout, rugs and notes. Tick AM feed and PM feed when they’re fed, and Ex when exercise is done.</p>
  ${has?'':`<div class="card row sp" style="margin-bottom:18px"><span>Nothing planned for this week yet.</span><button class="b" id="cp" data-act="copywk">Copy the week before</button></div>`}
